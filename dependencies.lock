@@ -1,0 +1,21 @@
+dependencies:
+  espressif/esp_tinyusb:
+    component_hash: 6a50305bc61c7a361da8c0833642be824e92dacb0a6001719a832a4e96e471bf
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 1.7.6~2
+  espressif/tinyusb:
+    component_hash: 16c8d774dab1f484d3e0c0f61105624d2424bbae864efd19818baf7b451b41e7
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 0.21.0~2
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 5.4.0
+manifest_hash: 1a9c0d6241f0ca73b5807065bed8351b6923f5d2e36d9c47cebbe9836b30ddc7
+target: esp32s2
+version: 1.0.0

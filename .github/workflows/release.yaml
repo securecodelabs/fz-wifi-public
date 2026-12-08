@@ -1,0 +1,73 @@
+name: Device release
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag matching release.json
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yaml # zizmor: ignore[self-repository] -- Same-commit reusable workflow; actionlint 1.7.12 does not support $/ yet.
+    with:
+      ref: ${{ format('refs/tags/{0}', inputs.tag || github.ref_name) }}
+  build:
+    name: Build
+    needs: checks
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ format('refs/tags/{0}', inputs.tag || github.ref_name) }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-build.txt
+      - name: Build both firmware profiles
+        run: python -m platformio run -e wifi -e wifi_legacy
+      - name: Package device images, install instructions and checksums
+        run: python scripts/package-device.py --tag "$RELEASE_TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-release
+          path: release-dist/*
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # Publish tested release assets only.
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: device-release
+          path: release-dist
+      - name: Publish tested images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" --json isDraft > state.json 2>/dev/null; then
+            python3 -c 'import json; assert json.load(open("state.json"))["isDraft"], "Published releases are immutable"'
+          else
+            gh release create "$RELEASE_TAG" --draft --verify-tag --title "$RELEASE_TAG" --notes 'Host tests, sanitizer checks, security audits and pinned SDK builds passed. Includes install instructions, source commit and checksums. No live radio/hardware test is performed in CI.'
+          fi
+          gh release upload "$RELEASE_TAG" release-dist/* --clobber
+          gh release edit "$RELEASE_TAG" --draft=false --latest

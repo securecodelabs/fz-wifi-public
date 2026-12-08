@@ -1,0 +1,149 @@
+{
+  "project": "fz-wifi",
+  "targets": [
+    {
+      "name": "scan-tests",
+      "sources": [
+        "main/wifi_radio.c",
+        "main/wifi_scan.c",
+        "tests/host/test_scan.c"
+      ],
+      "includes": [
+        "tests/host/scan_include",
+        "tests/host/include",
+        "main"
+      ]
+    },
+    {
+      "name": "firmware-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "main/main.c",
+        "main/console.c",
+        "main/uart_console.c",
+        "main/usb_console.c",
+        "tests/host/test_firmware.c"
+      ],
+      "includes": [
+        "tests/host/include",
+        "main"
+      ]
+    },
+    {
+      "name": "capture-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "tests/host/test_capture.c"
+      ],
+      "includes": [
+        "tests/host/include",
+        "main"
+      ],
+      "args": [
+        ".tools/test-build/capture-fixture.pcap",
+        ".tools/test-build/scan-fixture.txt"
+      ]
+    },
+    {
+      "name": "clients-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "tests/host/test_clients.c"
+      ],
+      "includes": [
+        "tests/host/include",
+        "main"
+      ],
+      "args": [
+        ".tools/test-build/clients-fixture.txt"
+      ]
+    },
+    {
+      "name": "terminal-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "tests/host/test_terminal.c"
+      ],
+      "includes": [
+        "tests/host/include",
+        "main"
+      ],
+      "args": [
+        ".tools/test-build/terminal-fixture.log"
+      ]
+    },
+    {
+      "name": "guidance-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "tests/host/test_guidance.c"
+      ],
+      "includes": [
+        "tests/host/include",
+        "main"
+      ]
+    },
+    {
+      "name": "deauth-tests",
+      "sources": [
+        "main/commands.c",
+        "main/wifi_service.c",
+        "main/wifi_frames.c",
+        "main/wifi_clients.c",
+        "main/capture.c",
+        "main/deauth.c",
+        "tests/host/fake_radio.c",
+        "main/radio_tx_gate.c",
+        "tests/host/test_deauth.c"
+      ],
+      "includes": [
+        "tests/host/radio_include",
+        "tests/host/include",
+        "main"
+      ],
+      "defines": [
+        "FZWIFI_DEAUTH_TX=1"
+      ]
+    }
+  ],
+  "python": [
+    "tests/host/test_build_info.py",
+    "tests/host/test_wifi_client.py",
+    "tests/host/test_usb_integrity.py",
+    "tests/host/test_client_discovery.py",
+    "tests/host/test_radio_backend.py"
+  ],
+  "exporter_python": [
+    "tests/host/test_terminal_capture.py"
+  ]
+}
