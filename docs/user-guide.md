@@ -40,7 +40,7 @@ Choose one flash command. Omitting `-Environment` selects `wifi`, which includes
 
 ### Direct USB and PuTTY
 
-Open the application port at **115200 baud, 8 data bits, no parity, 1 stop bit, no flow control**. USB clients must assert DTR. In PuTTY, set **Terminal â†’ Local echo â†’ Force on** and **Local line editing â†’ Force on**; firmware does not echo typed characters.
+Open the application port at **115200 baud, 8 data bits, no parity, 1 stop bit, no flow control**. USB clients must assert DTR. In PuTTY, set **Terminal → Local echo → Force on** and **Local line editing → Force on**; firmware does not echo typed characters.
 
 ```text
 show
@@ -53,7 +53,7 @@ help capture
 
 ### Through Flipper Zero
 
-Attach the board while Flipper is off, connect Flipper to Windows, then open **GPIO â†’ USB-UART Bridge**. Select USB channel 0 (CLI), UART pins 13/14, 115200 baud, RTS/DTR pins None, and DE/RE None if offered. Keep the bridge open. Use **Flipper's** COM port, not the board's direct USB port.
+Attach the board while Flipper is off, connect Flipper to Windows, then open **GPIO → USB-UART Bridge**. Select USB channel 0 (CLI), UART pins 13/14, 115200 baud, RTS/DTR pins None, and DE/RE None if offered. Keep the bridge open. Use **Flipper's** COM port, not the board's direct USB port.
 
 | Board UART1 signal | Board GPIO | Flipper connection |
 | --- | ---: | --- |
@@ -106,7 +106,7 @@ After `target select`, the board suggests `clients watch 30`, `clients start 30`
 
 The same filtering applies after command errors. Another console's capture never produces read/ACK/close/discard or new-request suggestions for this connection. Commands may still fail if hardware fails or state changes after the suggestion was printed. Typed MAC arguments remain supported; suggestions use only observed clients and never invent a MAC or select a client automatically.
 
-To save a capture, first enable **Session â†’ Logging â†’ All session output** in PuTTY and choose a new log file, such as `putty-session.log` in this project's `captures` directory. Use a log directory that already exists. PuTTY can enable logging through Change Settings on an open connection. See the [official logging reference](https://the.earth.li/~sgtatham/putty/0.85/htmldoc/Chapter4.html#config-logging).
+To save a capture, first enable **Session → Logging → All session output** in PuTTY and choose a new log file, such as `putty-session.log` in this project's `captures` directory. Use a log directory that already exists. PuTTY can enable logging through Change Settings on an open connection. See the [official logging reference](https://the.earth.li/~sgtatham/putty/0.85/htmldoc/Chapter4.html#config-logging).
 
 For a passive capture, enter:
 
@@ -186,7 +186,7 @@ After scanning, select the AP's BSSID and channel and listen for its client traf
 .\scripts\wifi.ps1 --port COM6 clients --ssid "My test network" --channel 6 --seconds 30
 ```
 
-Discovery is passive, defaults to 30 seconds and accepts 1â€“600 seconds. During that window, ordinary use of your test device (for example, browsing a page) can make it visible. The result is printed when observation finishes:
+Discovery is passive, defaults to 30 seconds and accepts 1–600 seconds. During that window, ordinary use of your test device (for example, browsing a page) can make it visible. The result is printed when observation finishes:
 
 ```text
  1 type=CLIENT 02:00:00:00:00:02 ch=6 RSSI=-55 tx=12 rx=8 age_ms=300 evidence=data
@@ -225,9 +225,9 @@ Both firmware profiles support this command. Build and flash matching firmware b
 .\scripts\wifi.ps1 --port COM6 capture --bssid 02:00:00:00:00:01 --channel 6 --seconds 60 --output captures\selected.pcap
 ```
 
-Supply exactly one of `--ssid` and `--bssid`. SSID selection requires exactly one matching AP after any channel filter. BSSID without a channel also scans to find it. If selection is absent or ambiguous, supply the exact 2.4 GHz BSSID and channel. Channels accepted by the parser are 1â€“14; the SDK's country settings can further restrict actual operation.
+Supply exactly one of `--ssid` and `--bssid`. SSID selection requires exactly one matching AP after any channel filter. BSSID without a channel also scans to find it. If selection is absent or ambiguous, supply the exact 2.4 GHz BSSID and channel. Channels accepted by the parser are 1–14; the SDK's country settings can further restrict actual operation.
 
-The client supplies PC UTC as the timestamp anchor, starts capture, and drains records continuously. Duration defaults to 60 seconds and accepts 1â€“600. Capturing does not force a reconnect: EAPOL may remain zero unless authentication traffic occurs on that BSSID/channel. For a manual reconnect test, start capture first, then disconnect/reconnect your test client while it is running.
+The client supplies PC UTC as the timestamp anchor, starts capture, and drains records continuously. Duration defaults to 60 seconds and accepts 1–600. Capturing does not force a reconnect: EAPOL may remain zero unless authentication traffic occurs on that BSSID/channel. For a manual reconnect test, start capture first, then disconnect/reconnect your test client while it is running.
 
 Successful output includes:
 
@@ -244,7 +244,7 @@ The client first writes `selected.pcap.partial` exclusively. It verifies chunk C
 - `retained`: records stored; `bytes` excludes the 24-byte file header.
 - `filtered`: traffic outside the selected profile, including sampled-out context.
 - `invalid`: malformed or oversized input; `dropped`: eligible records lost to a full RAM queue.
-- `eapol`, `m1`â€“`m4`: observations before queue admission, so they can include duplicates or packets subsequently dropped.
+- `eapol`, `m1`–`m4`: observations before queue admission, so they can include duplicates or packets subsequently dropped.
 - `pmf_ap`: strongest valid PMF advertisement observed during this capture; it is not a client's negotiated state.
 - `validation=unvalidated`: authentication exchanges have **not** been cryptographically validated.
 
